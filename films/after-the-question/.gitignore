@@ -1,0 +1,4 @@
+node_modules/
+preview/frames/
+out/
+*.log
