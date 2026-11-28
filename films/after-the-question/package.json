@@ -1,0 +1,16 @@
+{
+  "name": "after-the-question",
+  "version": "0.1.0",
+  "private": true,
+  "description": "《提问之后》Phase 1 — deterministic Canvas 2D art film. Stills and a short preview; not the full 3-minute export.",
+  "type": "module",
+  "scripts": {
+    "audit": "node scripts/export.mjs --audit",
+    "stills": "node scripts/export.mjs --stills",
+    "preview": "node scripts/export.mjs --preview",
+    "phase1": "node scripts/export.mjs --stills --preview"
+  },
+  "dependencies": {
+    "puppeteer-core": "^25.11.0"
+  }
+}

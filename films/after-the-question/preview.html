@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>提问之后 · 预览</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts/faces.css">
+<style>
+  html, body { margin: 0; background: #12110f; color: #e7e1d6; }
+  body { font: 13px/1.45 "ATQ Sans", "ATQ Serif", sans-serif; font-synthesis: none; }
+  main { padding: 16px 16px 28px; display: grid; gap: 10px; justify-items: start; }
+  canvas {
+    width: min(100vw - 32px, 1280px);
+    height: auto;
+    background: #070605;
+    display: block;
+  }
+  .bar { display: flex; gap: 12px; align-items: center; width: min(100vw - 32px, 1280px); }
+  button, input[type="range"] { accent-color: #c4844a; }
+  button {
+    background: transparent;
+    color: #e7e1d6;
+    border: 1px solid rgba(231, 225, 214, 0.45);
+    padding: 4px 12px;
+    font: inherit;
+    cursor: pointer;
+  }
+  input[type="range"] { flex: 1; }
+  #meta { font-variant-numeric: tabular-nums; min-width: 280px; opacity: 0.85; }
+  body.render main { padding: 0; }
+  body.render .bar { display: none; }
+  body.render canvas { width: 1920px; }
+  .note { max-width: 1280px; opacity: 0.62; margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <canvas id="stage" width="1920" height="1080"></canvas>
+  <div class="bar">
+    <button id="play" type="button">播放</button>
+    <input id="scrub" type="range" min="0" max="180" step="0.0333333" value="0" aria-label="时间">
+    <span id="meta">字体加载中…</span>
+  </div>
+  <p class="note">拖动时间轴可寻址。同一时刻永远是同一帧。空格播放，左右方向键逐帧，按住 Shift 为 1 秒。此页是工作台，不是成片界面。</p>
+</main>
+<script src="src/film.js"></script>
+<script src="src/preview.js"></script>
+</body>
+</html>
